@@ -1,0 +1,26 @@
+{
+  "name": "my-electron-app",
+  "version": "1.0.0",
+  "description": "A simple Electron application to demonstrate hybrid web view.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "dependencies": {
+    "electron": "^25.0.0",
+    "express": "^5.1.0",
+    "ical": "^0.8.0",
+    "ical.js": "^2.2.1"
+  },
+  "devDependencies": {
+    "electron-builder": "^25.0.0"
+  },
+  "keywords": [
+    "electron",
+    "webview",
+    "hybrid"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
