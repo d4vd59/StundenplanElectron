@@ -1,54 +1,38 @@
-# My Electron App
+# StundenplanElectron
 
-This is a simple Electron application that demonstrates how to create a desktop application using web technologies.
+Dies ist eine Electron-App, mit der du deinen Stundenplan als Desktop-Anwendung anzeigen kannst.  
+Die App lädt die Stundenplandaten im ICS-Format und stellt sie übersichtlich dar.
 
-## Project Structure
+## Features
 
-```
-my-electron-app
-├── src
-│   ├── main.js         # Main entry point of the Electron application
-│   ├── renderer.js     # Renderer process managing the UI
-│   └── index.html      # Main HTML file for the user interface
-├── package.json        # Configuration file for npm
-├── .gitignore          # Files and directories to be ignored by Git
-└── README.md           # Documentation for the project
-```
+- Anzeige des Stundenplans für verschiedene Wochen
+- Navigation zwischen Wochen (vor/zurück/heute)
+- Eingabe von Kürzel oder Klasse
+- Desktop-App für Windows, macOS und Linux
 
-## Getting Started
+## Installation
 
-To get started with this project, follow these steps:
-
-1. Clone the repository:
+1. **Repository klonen:**
    ```
-   git clone <repository-url>
+   git clone https://github.com/d4vd59/StundenplanElectron.git
+   cd StundenplanElectron
    ```
 
-2. Navigate to the project directory:
-   ```
-   cd my-electron-app
-   ```
-
-3. Install the dependencies:
+2. **Abhängigkeiten installieren:**
    ```
    npm install
    ```
 
-4. Start the application:
+3. **App starten:**
    ```
    npm start
    ```
 
-## Features
+## Hinweise
 
-- A main application window created using Electron.
-- A renderer process that handles the user interface.
-- Responsive design using HTML and CSS.
+- Die App benötigt eine Internetverbindung, um die ICS-Datei zu laden.
+- Der Ordner `node_modules` ist nicht im Repository enthalten und wird bei der Installation automatisch erstellt.
 
-## Contributing
+## Lizenz
 
-If you would like to contribute to this project, please fork the repository and submit a pull request.
-
-## License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
+Dieses Projekt ist für schulische Zwecke gedacht.
