@@ -76,3 +76,20 @@ function renderTabelle(events) {
   html += "</table>";
   document.getElementById("stundenplan").innerHTML = html;
 }
+
+function toTime(str) {
+  const [h, m] = str.split(":").map(Number);
+  return h * 60 + m;
+}
+
+function woche(offset) {
+  wochenOffset += offset;
+  ladeStundenplan();
+}
+
+function resetWoche() {
+  wochenOffset = 0;
+  ladeStundenplan();
+}
+
+window.onload = () => ladeStundenplan();
