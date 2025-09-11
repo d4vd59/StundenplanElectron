@@ -24,3 +24,16 @@ function generiereTage() {
   return tage;
 }
 
+async function ladeStundenplan() {
+  const kuerzel = document.getElementById("kuerzel").value.trim();
+  let url = kuerzel ? `${baseUrl}/${kuerzel}` : baseUrl;
+
+  try {
+    const events = await window.stundenplanAPI.ladeICS(url);
+    renderTabelle(events);
+  } catch (err) {
+    alert("Fehler beim Laden des Kalenders!\n" + (err && err.message ? err.message : JSON.stringify(err)));
+    console.error("Fehler beim Laden des Kalenders:", err);
+  }
+}
+
