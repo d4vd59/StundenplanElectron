@@ -37,3 +37,42 @@ async function ladeStundenplan() {
   }
 }
 
+function renderTabelle(events) {
+  const tage = generiereTage();
+  const heute = new Date();
+  const heuteDate = heute.toDateString();
+
+  let html = "<table><tr><th>Block</th>";
+  tage.forEach(tag => {
+    const tagStr = tag.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+    const cls = tag.toDateString() === heuteDate ? "heute" : "";
+    html += `<th class="${cls}">${tagStr}</th>`;
+  });
+  html += "</tr>";
+
+  zeitbloecke.forEach((block, i) => {
+    html += `<tr><td class="block">Block ${i+1}<br>${block}</td>`;
+    tage.forEach(tag => {
+      let cellEvents = [];
+      for (let key in events) {
+        const ev = events[key];
+        if (!ev.start) continue;
+        const evDate = new Date(ev.start).toDateString();
+        if (evDate === tag.toDateString()) {
+          const [start, end] = block.split(" - ");
+          const startTime = toTime(start);
+          const endTime = toTime(end);
+          const evTime = new Date(ev.start).getHours() * 60 + new Date(ev.start).getMinutes();
+          if (evTime >= startTime && evTime <= endTime) {
+            cellEvents.push(ev.summary);
+          }
+        }
+      }
+      html += `<td>${cellEvents.join("<br>")}</td>`;
+    });
+    html += "</tr>";
+  });
+
+  html += "</table>";
+  document.getElementById("stundenplan").innerHTML = html;
+}
